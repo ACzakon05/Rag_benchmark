@@ -138,6 +138,31 @@ TRANSLATIONS = {
         "dashboard.chunks.expected_yes": "Contains expected context snippet",
         "dashboard.chunks.expected_no": "Does not contain expected context snippet",
         "dashboard.chunks.no_data": "No chunks were retrieved.",
+
+        "playground.title": "RAG Playground",
+        "playground.description": (
+            "Ask questions and interact with a selected RAG configuration."
+        ),
+        "playground.no_configuration": (
+            "No configuration selected. Open Playground from the Dashboard."
+        ),
+        "playground.active_config": "Active configuration: {label}",
+        "playground.index_info": (
+            "This chat uses the existing index created during the benchmark."
+        ),
+        "playground.retrieval_time": "Retrieval time",
+        "playground.generation_time": "Generation time",
+        "playground.sources": "Retrieved sources ({count})",
+        "playground.no_sources": "No source fragments were retrieved.",
+        "playground.source": "Source",
+        "playground.source_score": "Relevance score: {score:.4f}",
+        "playground.source_metadata": "Source metadata",
+        "playground.question_placeholder": "Ask a question...",
+        "playground.generating": "Generating an answer...",
+        "playground.ask_error": "Could not generate an answer: {error}",
+
+        "dashboard.playground.title": "Use a configuration",
+        "playground.open_button": "Open in Playground",
     },
 
     "pl": {
@@ -276,6 +301,30 @@ TRANSLATIONS = {
         "dashboard.chunks.expected_no": "Nie zawiera oczekiwanego fragmentu kontekstu",
         "dashboard.chunks.no_data": "Nie pobrano żadnych fragmentów.",
 
+        "playground.title": "RAG Playground",
+        "playground.description": (
+            "Zadawaj pytania i korzystaj z wybranej konfiguracji RAG."
+        ),
+        "playground.no_configuration": (
+            "Nie wybrano konfiguracji. Otwórz Playground z poziomu Dashboardu."
+        ),
+        "playground.active_config": "Aktywna konfiguracja: {label}",
+        "playground.index_info": (
+            "Czat korzysta z istniejącego indeksu utworzonego podczas benchmarku."
+        ),
+        "playground.retrieval_time": "Czas wyszukiwania",
+        "playground.generation_time": "Czas generacji",
+        "playground.sources": "Pobrane źródła ({count})",
+        "playground.no_sources": "Nie pobrano żadnych fragmentów źródłowych.",
+        "playground.source": "Źródło",
+        "playground.source_score": "Wynik trafności: {score:.4f}",
+        "playground.source_metadata": "Metadane źródła",
+        "playground.question_placeholder": "Zadaj pytanie...",
+        "playground.generating": "Generowanie odpowiedzi...",
+        "playground.ask_error": "Nie udało się wygenerować odpowiedzi: {error}",
+
+        "dashboard.playground.title": "Przetestuj konfigurację",
+        "playground.open_button": "Otwórz w Playground",
     }
 }
 

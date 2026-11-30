@@ -194,7 +194,19 @@ def get_results(experiment_id: str) -> dict:
     )
 
 
-
 def ask_playground(experiment_id: str, config_label: str, question: str) -> dict:
-    """POST /playground/ask"""
-    raise NotImplementedError
+    """POST /playground/ask — sends a question to an existing configuration index."""
+
+    if not question or not question.strip():
+        raise APIClientError("Question cannot be empty.")
+
+    return _request_json(
+        "POST",
+        "/playground/ask",
+        json={
+            "experiment_id": experiment_id,
+            "config_label": config_label,
+            "question": question.strip(),
+        },
+    )
+
