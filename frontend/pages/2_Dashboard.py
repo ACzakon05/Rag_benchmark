@@ -176,6 +176,38 @@ else:
     )
 
 
+    # --------------------------------------------------
+    # OPEN CONFIGURATION IN PLAYGROUND
+    # --------------------------------------------------
+
+    st.markdown(f"**{t('dashboard.playground.title')}**")
+
+    for index, item in enumerate(aggregates):
+
+        config_label = item["config_label"]
+
+        config_col, button_col = st.columns([4, 1])
+
+        with config_col:
+            st.write(config_label)
+
+        with button_col:
+
+            if st.button(
+                t("playground.open_button"),
+                key=f"open_playground_{index}",
+                use_container_width=True,
+            ):
+
+                # Przekazanie identyfikatora eksperymentu
+                # i wybranej konfiguracji do Playground.
+                st.session_state["playground_experiment_id"] = experiment_id
+                st.session_state["playground_config_label"] = config_label
+
+                # Przejście do widoku Playground.
+                st.switch_page("pages/3_Playground.py")
+
+
 # --------------------------------------------------
 # 2. MICRO VIEW - QUESTION INSPECTION
 # --------------------------------------------------
