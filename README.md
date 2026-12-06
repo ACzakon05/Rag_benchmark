@@ -9,11 +9,10 @@ porównuje je pod kątem **jakości wyszukiwania, jakości odpowiedzi i wydajno�
 a następnie pozwala od razu korzystać ze zwycięskiej konfiguracji w interaktywnym
 czacie (**Playground**).
 
-> Status: **działa szkielet end-to-end na danych fake** — API, baza (PostgreSQL + pgvector),
-> kolejka zadań (Celery + Redis) i `fake_runner` zapisujący wymyślone wyniki. Moduł
-> `retrieval` jest zaimplementowany (dense, BM25, hybrid z RRF, reranking). Moduły
-> `ingestion` i `evaluation` oraz prawdziwy orchestrator są jeszcze do implementacji
-> (`FAKE_RUNNER=true` w `.env`), frontend Streamlit to na razie szkielet.
+> Status: **działa pełny potok end-to-end** — API, baza (PostgreSQL + pgvector), kolejka
+> zadań (Celery + Redis), ingestion (chunking), retrieval (dense, BM25, hybrid z RRF,
+> reranking), generowanie odpowiedzi, evaluation (Recall@k, MRR, LLM-as-a-Judge) oraz
+> Playground na prawdziwych modelach.
 
 ## Co porównujemy
 
@@ -67,7 +66,7 @@ czacie (**Playground**).
 │       ├── celery_app.py     # kolejka zadań
 │       ├── ingestion/        # [Osoba 3] parsowanie + chunking
 │       ├── retrieval/        # [Osoba 4] indeksowanie, dense/BM25/RRF, reranking
-│       ├── runner/           # [Osoba 1] orkiestracja + playground (+ fake_runner)
+│       ├── runner/           # [Osoba 1] orkiestracja, generowanie + playground
 │       ├── evaluation/       # [Osoba 5] metryki + LLM-as-a-Judge
 │       └── llm/              # adapter klienta LLM i embeddingów (LiteLLM)
 ├── frontend/                 # [Osoba 2 / 6] Streamlit (strony: Konfigurator, Dashboard, Playground)

@@ -9,9 +9,6 @@ Kształt ciał żądań/odpowiedzi opisują modele Pydantic w `backend/app/schem
     (`422` przy wgrywaniu zbioru),
   - błędy walidacji FastAPI (np. brak pola w żądaniu): `422`, `detail` to lista
     `{loc, msg, type}`.
-- **Tryb fake:** dopóki ingestion / retrieval / evaluation nie są gotowe (`FAKE_RUNNER=true`),
-  worker zapisuje wymyślone, ale wiarygodne wyniki (odpowiedzi z prefiksem `[fake]`). Kształt
-  odpowiedzi API jest docelowy — frontend nie musi się zmieniać po podmianie runnera.
 
 `GET /health` (poza prefiksem) → `{"status": "ok"}`, gdy baza jest osiągalna.
 

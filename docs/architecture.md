@@ -37,8 +37,6 @@ Zgodnie z sekcją 8 specyfikacji produktowej (`SPECIFICATION.md`):
   jeden eksperyment naraz; stan i wyniki tylko w PostgreSQL.
 - **SQLAlchemy + Alembic** ([ADR-0002](adr/0002-sqlalchemy-alembic.md)) — każda zmiana schematu
   przez migrację.
-- **Tryb fake** (`FAKE_RUNNER=true`) — dopóki ingestion/retrieval/evaluation nie są gotowe,
-  `runner/fake_runner.py` zapisuje wiarygodne, wymyślone wyniki przez te same tabele.
 - **Sekwencyjne wywołania LLM** dla modeli lokalnych (`MAX_CONCURRENT_LLM_CALLS=1`) —
   ochrona VRAM (ryzyko #1 w specyfikacji).
 - **Trafność po treści cytatu, nie po `chunk_id`** — różne strategie chunkingu dają różne
