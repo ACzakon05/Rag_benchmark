@@ -1,15 +1,10 @@
-"""Modul Wykonawczy (Osoba 1) — orkiestracja eksperymentu.
+"""Experiment orchestration: ties ingestion, retrieval, generation and evaluation together.
 
-Odpowiedzialnosc: spina ingestion + retrieval + evaluation, mierzy czasy i tokeny,
-prowadzi sekwencyjna petle wykonawcza (1 zapytanie naraz dla modeli lokalnych).
-
-Przeplyw (per konfiguracja):
-  1. chunk_documents -> index_chunks (brakujace kolekcje, wspoldzielone - ADR-0004)
-  2. dla kazdego pytania: search -> (reranking) -> generate -> evaluate
-  3. zapis wynikow do PostgreSQL; postep wynika z zapisanych wynikow (ExperimentProgress)
+Runs sequentially (one LLM call at a time, for local models):
+  1. chunk_documents -> index_chunks for collections not indexed yet (shared, ADR-0004)
+  2. per config, per question: search -> (rerank) -> generate -> evaluate
+  3. each result is committed as it's produced; progress is derived from stored results
 """
-
-from __future__ import annotations
 
 import time
 from datetime import UTC, datetime
@@ -29,7 +24,7 @@ from app.schemas.experiment import RagConfig as RagConfigSchema
 
 
 def run_experiment(experiment_id: UUID) -> None:
-    """Zadanie w tle: wykonuje caly eksperyment sekwencyjnie i zapisuje wyniki."""
+    """Background task: runs the whole experiment sequentially and stores the results."""
     with SessionLocal() as db:
         experiment = db.get(Experiment, experiment_id)
         if experiment is None:
@@ -66,7 +61,7 @@ def _set_status(
 
 
 def _index_missing_collections(db: Session, experiment: Experiment) -> None:
-    """Chunking + indeksowanie raz na kolekcje; kolekcje zaindeksowane wczesniej sa pomijane."""
+    """Chunks and indexes each collection once; collections indexed by earlier runs are skipped."""
     documents = [(str(d.id), d.path) for d in experiment.dataset.documents]
     done: set[UUID] = set()
     for rag_config in experiment.configs:
@@ -88,14 +83,14 @@ def _is_indexed(db: Session, collection_id: UUID) -> bool:
 def _run_question(
     rag_config: RagConfig, config: RagConfigSchema, question: Question
 ) -> QuestionResult:
-    """search -> generate -> evaluate; czasy systemowe nie obejmuja oceny sedziego."""
+    """search -> generate -> evaluate. System timings exclude the judge call."""
     started = time.perf_counter()
     retrieved = search(str(rag_config.collection_id), question.question, config)
     retrieved_at = time.perf_counter()
     generation = generate_answer(question.question, retrieved)
     finished = time.perf_counter()
 
-    # evaluate() uzupelnia contains_expected_snippet w `retrieved`.
+    # evaluate() fills in contains_expected_snippet on `retrieved`.
     metrics = evaluate(
         question.question,
         question.ground_truth_answer,

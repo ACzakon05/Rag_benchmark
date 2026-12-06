@@ -1,8 +1,4 @@
-"""Obsluga pojedynczych zapytan na zywo z modulu Playground (Osoba 1).
-
-Zapytanie trafia prosto do istniejacej juz kolekcji wybranej konfiguracji
-(bez ponownego indeksowania).
-"""
+"""Live Playground queries, answered from the config's existing collection (no re-indexing)."""
 
 import time
 
@@ -17,7 +13,7 @@ from app.utils.exceptions import InvalidStateError
 
 
 def answer_query(db: Session, rag_config: RagConfig, question: str) -> PlaygroundResponse:
-    """search -> (reranking) -> generate dla gotowego indeksu konfiguracji."""
+    """search -> (rerank) -> generate against the config's already indexed collection."""
     if not db.scalar(select(exists().where(Chunk.collection_id == rag_config.collection_id))):
         raise InvalidStateError(
             "This configuration has no indexed chunks yet. Run the experiment first."
