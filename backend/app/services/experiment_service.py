@@ -8,9 +8,9 @@ from app.config import settings
 from app.models import Chunk, Collection, Experiment, Question, QuestionResult, RagConfig
 from app.models import RetrievedChunk as RetrievedChunkRow
 from app.repositories.repositories import CrudRepository
+from app.runner.pipeline import config_to_schema
 from app.runner.tasks import run_experiment_task
 from app.schemas.chunk import DocumentChunk, ScoredChunk
-from app.schemas.config import ChunkingStrategy
 from app.schemas.evaluation import (
     ConfigAggregateResult,
     ExperimentResults,
@@ -30,8 +30,6 @@ from app.services.dataset_service import dataset_service
 from app.services.services import AppService
 from app.utils.exceptions import AppError, UnprocessableError
 
-FAKE_EMBEDDING_MODEL = "fake/random"
-
 
 class QueueUnavailableError(AppError):
     status_code = status.HTTP_503_SERVICE_UNAVAILABLE
@@ -43,8 +41,8 @@ class ExperimentService(AppService[Experiment]):
         experiment = Experiment(
             dataset_id=dataset.id,
             status=ExperimentStatus.PENDING,
-            generation_model="fake" if settings.fake_runner else settings.generation_model,
-            judge_model="fake" if settings.fake_runner else settings.judge_model,
+            generation_model=settings.generation_model,
+            judge_model=settings.judge_model,
         )
         experiment.configs = [
             RagConfig(
@@ -115,7 +113,7 @@ class ExperimentService(AppService[Experiment]):
     def _get_or_create_collection(
         self, db: Session, dataset_id: UUID, config: RagConfigSchema
     ) -> Collection:
-        embedding_model = FAKE_EMBEDDING_MODEL if settings.fake_runner else settings.embedding_model
+        embedding_model = settings.embedding_model
         stmt = select(Collection).where(
             Collection.dataset_id == dataset_id,
             Collection.chunking == config.chunking,
@@ -147,7 +145,7 @@ class ExperimentService(AppService[Experiment]):
             created_at=experiment.created_at,
             started_at=experiment.started_at,
             finished_at=experiment.finished_at,
-            configs=[_config_to_schema(c) for c in experiment.configs],
+            configs=[config_to_schema(c) for c in experiment.configs],
         )
 
 
@@ -163,19 +161,6 @@ def parse_uuid(value: str, field: str) -> UUID:
         return UUID(value)
     except ValueError:
         raise UnprocessableError([{"field": field, "message": "Must be a UUID."}]) from None
-
-
-def _config_to_schema(config: RagConfig) -> RagConfigSchema:
-    collection = config.collection
-    return RagConfigSchema.model_construct(
-        label=config.label,
-        chunking=ChunkingStrategy(collection.chunking),
-        chunk_size_tokens=collection.chunk_size_tokens,
-        chunk_overlap_tokens=collection.chunk_overlap_tokens,
-        retrieval=config.retrieval,
-        top_k=config.top_k,
-        reranking_enabled=config.reranking_enabled,
-    )
 
 
 def _question_count(db: Session, dataset_id: UUID) -> int:

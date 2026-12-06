@@ -1,9 +1,4 @@
-"""Endpointy modulu Playground (US-5). Wlasciciel: Osoba 1.
-
-Szkielet — sygnatury i kontrakty we/wy. Bez logiki.
-"""
-
-from __future__ import annotations
+"""Playground endpoints (US-5)."""
 
 from fastapi import APIRouter
 
@@ -16,9 +11,9 @@ router = APIRouter()
 
 @router.post("/playground/ask")
 def ask(query: PlaygroundQuery, db: DbSession) -> PlaygroundResponse:
-    """Pytanie na zywo do wybranej konfiguracji (gotowy indeks, bez reindeksacji)."""
+    """Live question to the chosen config, answered from its existing index (no re-indexing)."""
     return playground_service.ask(db, query)
 
 
-# Should-have: aktywacja wybranej konfiguracji jako stalego endpointu REST
-# POST /api/v1/ask dla zewnetrznych aplikacji — do zaprojektowania w kolejnej iteracji.
+# Should-have: expose the chosen config as a permanent REST endpoint POST /api/v1/ask
+# for external apps — to be designed in a later iteration.

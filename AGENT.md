@@ -9,10 +9,9 @@ lokalnych modelach i korzystania ze zwycięskiej konfiguracji w czacie. Pełna
 specyfikacja produktowa: plik `SPECIFICATION.md` (oraz `Rag benchmark_*.txt`) w katalogu głównym — to
 **źródło prawdy** dla zakresu, metryk i decyzji. Czytaj go przed większymi zmianami.
 
-Aktualny stan: **warstwa API / baza / kolejka jest gotowa i działa na danych fake**
-(`FAKE_RUNNER=true`, `runner/fake_runner.py`). Moduł `retrieval` jest zaimplementowany i
-przetestowany. Moduły `ingestion`, `evaluation`, prawdziwy `runner/orchestrator.py` i frontend
-to jeszcze szkielety (`raise NotImplementedError`).
+Aktualny stan: **pełny potok działa end-to-end na prawdziwych modelach** — `ingestion`,
+`retrieval`, `evaluation` i `runner/orchestrator.py` (benchmark) oraz `runner/playground.py`
+są zaimplementowane; kroki wspólne (generowanie odpowiedzi) są w `runner/pipeline.py`.
 Zadaniem jest wypełnianie modułów, nie przebudowa architektury. Gdzie ADR (`docs/adr/`)
 różni się od `SPECIFICATION.md`, wygrywa ADR.
 
